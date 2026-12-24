@@ -19,6 +19,9 @@ jobs:
           node-version: 24
 
       - run: node scripts/fetch-collection.mjs
+        env:
+          DISCOGS_CONSUMER_KEY: ${{ secrets.DISCOGS_CONSUMER_KEY }}
+          DISCOGS_CONSUMER_SECRET: ${{ secrets.DISCOGS_CONSUMER_SECRET }}
       - run: node scripts/generate-music-list.mjs
 
       - name: Commit if changed

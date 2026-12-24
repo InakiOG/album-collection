@@ -2,7 +2,18 @@ import { writeFile, mkdir } from "node:fs/promises";
 
 const USERNAME = "InakiOG";
 const PER_PAGE = 100;
-const HEADERS = { "User-Agent": "album-collection-static-site/1.0" };
+
+// Discogs answers anonymous requests with a 401 since 2026-12, so every request
+// carries the key and secret of a Discogs app (discogs.com/settings/developers).
+const { DISCOGS_CONSUMER_KEY, DISCOGS_CONSUMER_SECRET } = process.env;
+if (!DISCOGS_CONSUMER_KEY || !DISCOGS_CONSUMER_SECRET) {
+  throw new Error("Set DISCOGS_CONSUMER_KEY and DISCOGS_CONSUMER_SECRET to fetch the collection.");
+}
+
+const HEADERS = {
+  "User-Agent": "album-collection-static-site/1.0",
+  Authorization: `Discogs key=${DISCOGS_CONSUMER_KEY}, secret=${DISCOGS_CONSUMER_SECRET}`,
+};
 
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
