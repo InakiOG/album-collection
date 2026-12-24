@@ -146,6 +146,76 @@ body {
   filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.4));
 }
 
+/* badge over the fuggler: a spinner while a preview is loading, an ✕ for a
+   moment if it failed (see setFugglerStatus in crate.js) */
+.fuggler-status {
+  position: absolute;
+  /* on the face — the lower half is behind the crate while .playing */
+  top: 27%;
+  left: 50%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.2s ease;
+}
+
+.fuggler-status.loading,
+.fuggler-status.failed {
+  opacity: 1;
+}
+
+.fuggler-status.loading::before {
+  content: "";
+  width: 1.5rem;
+  height: 1.5rem;
+  box-sizing: border-box;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: fuggler-spin 0.8s linear infinite;
+}
+
+.fuggler-status.failed::before {
+  content: "✕";
+  color: #ff5a4f;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* same counter-rotation as the bubble below, so the ✕ stays upright */
+.fuggler-wrap.playing .fuggler-status {
+  transform: translate(-50%, -50%) rotate(80deg);
+}
+
+/* the figure is much smaller on the phone shelf */
+@media (max-width: 900px) {
+  .fuggler-status {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .fuggler-status.loading::before {
+    width: 0.95rem;
+    height: 0.95rem;
+    border-width: 2px;
+  }
+  .fuggler-status.failed::before {
+    font-size: 0.95rem;
+  }
+}
+
+@keyframes fuggler-spin {
+  to { transform: rotate(360deg); }
+}
+
 /* the magic 8-ball, sitting on the shelf board to the fuggler's right —
    purely decorative and static: positioned directly against .bookshelf
    (not nested in .fuggler-wrap), so it stays put on the shelf even while

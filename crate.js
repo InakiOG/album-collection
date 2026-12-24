@@ -619,6 +619,21 @@ function hideFugglerBubble() {
   syncSkipHitRect();
 }
 
+// the badge over the fuggler: "loading" (spinner), "failed" (✕, clears itself
+// after a moment) or null (hidden)
+const fugglerStatusEl = document.getElementById("fuggler-status");
+const FUGGLER_FAILED_MS = 3000;
+let fugglerStatusTimer = 0;
+
+function setFugglerStatus(status) {
+  clearTimeout(fugglerStatusTimer);
+  fugglerStatusEl.classList.toggle("loading", status === "loading");
+  fugglerStatusEl.classList.toggle("failed", status === "failed");
+  if (status === "failed") {
+    fugglerStatusTimer = setTimeout(() => setFugglerStatus(null), FUGGLER_FAILED_MS);
+  }
+}
+
 // whenever any preview is actually playing, move the fuggler (and its
 // bubble, nested inside it) to the crate's top-left corner, tilted, via a
 // flat CSS class — see .fuggler-wrap.playing in crate.css. No per-album
@@ -676,6 +691,7 @@ async function fetchPreviewPlaylist(r) {
   const term = `${r.artists[0] || ""} ${r.title}`.trim();
   const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=song&limit=25`;
   let playlist = [];
+  let answered = false;
   try {
     const res = await fetch(url);
     if (res.ok) {
@@ -696,11 +712,13 @@ async function fetchPreviewPlaylist(r) {
           playlist.push({ url: t.previewUrl, name: t.trackName || r.title });
         }
       }
+      answered = true;
     }
   } catch {
     playlist = [];
   }
-  previewCache.set(r.id, playlist);
+  // a network error or rate limit isn't "no matches" — let it be retried
+  if (answered) previewCache.set(r.id, playlist);
   return playlist;
 }
 
@@ -713,18 +731,41 @@ function stopPreview() {
   previewAudio.pause();
   previewAudio.removeAttribute("src");
   hideFugglerBubble();
+  setFugglerStatus(null);
 }
 
-function playPreviewTrack() {
-  if (!previewPlaylist.length) return;
+function previewFailed() {
+  hideFugglerBubble();
+  setFugglerStatus("failed");
+}
+
+// resolves to true once the track is actually playing
+async function playPreviewTrack() {
+  if (!previewPlaylist.length) return false;
   const track = previewPlaylist[previewTrackIdx];
   previewAudio.src = track.url;
   previewAudio.currentTime = 0;
-  previewAudio
-    .play()
-    .then(() => showFugglerBubble(track.name))
-    .catch(() => {}); // autoplay can be blocked; nothing to fall back to since there's no manual control
+  setFugglerStatus("loading");
+  try {
+    await previewAudio.play();
+  } catch (err) {
+    // AbortError only means another track or a stop took over
+    if (err.name !== "AbortError") previewFailed();
+    return false;
+  }
+  setFugglerStatus(null);
+  showFugglerBubble(track.name);
+  return true;
 }
+
+// the connection can also stall or drop halfway through a clip
+previewAudio.addEventListener("waiting", () => {
+  if (previewAudio.hasAttribute("src")) setFugglerStatus("loading");
+});
+previewAudio.addEventListener("playing", () => setFugglerStatus(null));
+previewAudio.addEventListener("error", () => {
+  if (previewAudio.hasAttribute("src")) previewFailed();
+});
 
 // manual "skip to another song" — same as the auto-advance on 'ended'
 // below, just triggered early by the bubble's skip button
@@ -751,11 +792,15 @@ async function startPreviewFor(r) {
   previewIsSelection = true;
   previewAudio.pause();
   previewAudio.removeAttribute("src");
+  setFugglerStatus("loading");
   const playlist = await fetchPreviewPlaylist(r);
   if (token !== previewToken || previewSelectionId !== r.id) return; // selection moved on while we were fetching
   previewPlaylist = playlist;
   previewTrackIdx = 0;
-  if (!playlist.length) return;
+  if (!playlist.length) {
+    previewFailed();
+    return;
+  }
   playPreviewTrack();
 }
 
@@ -786,6 +831,7 @@ const FUGGLER_CLIP_MS = 5000;
 async function playFugglerPick() {
   if (!sortedReleases.length) return;
   const token = ++previewToken;
+  setFugglerStatus("loading");
   const pool = [...sortedReleases];
   for (let attempts = 0; attempts < 8 && pool.length; attempts++) {
     const i = Math.floor(Math.random() * pool.length);
@@ -797,13 +843,15 @@ async function playFugglerPick() {
       previewPlaylist = playlist;
       previewTrackIdx = Math.floor(Math.random() * playlist.length);
       previewIsSelection = false;
-      playPreviewTrack();
+      // the 5 seconds start when it's audible, not while it's still loading
+      if (!(await playPreviewTrack())) return;
       setTimeout(() => {
         if (token === previewToken) stopPreview(); // still this same clip — cut it off; otherwise something else took over, leave it alone
       }, FUGGLER_CLIP_MS);
       return;
     }
   }
+  setFugglerStatus("failed");
 }
 
 const fugglerWrapEl = document.querySelector(".fuggler-wrap");

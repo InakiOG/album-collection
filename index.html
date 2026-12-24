@@ -29,6 +29,9 @@
     <img class="magic-ball" src="assets/magic ball front.png" alt="" aria-hidden="true">
     <div class="fuggler-wrap">
       <img id="fuggler" class="fuggler" src="assets/fuggler.png" alt="Play a random song" title="Play a random song">
+      <!-- spinner while a preview loads, ✕ if it failed — see
+           setFugglerStatus in crate.js -->
+      <div id="fuggler-status" class="fuggler-status"></div>
       <!-- to the left of the head — plain CSS position, no measurement.
            See setFugglerPlaying in crate.js: whenever any preview starts
            playing, .fuggler-wrap gets a "playing" class that moves+tilts
