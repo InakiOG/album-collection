@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T12:51:53.077Z",
+  "updatedAt": "2026-12-27T13:03:00.249Z",
   "releases": [
     {
       "id": 31419368,
@@ -520,6 +520,30 @@
       "cover": "https://i.discogs.com/MuP4T5jcLZ-vN8t7li69oJPMlVbjdB2mRb36SuvB82w/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExMDg1/NTI5LTE3MDcwMjQ1/MDgtMTI0NS5qcGVn.jpeg",
       "dateAdded": "2026-04-21T20:41:38-07:00",
       "year": 1983
+    },
+    {
+      "id": 29231311,
+      "masterId": 52106,
+      "title": "The Southern Harmony And Musical Companion",
+      "pressingYear": 2023,
+      "artists": [
+        "The Black Crowes"
+      ],
+      "formats": [
+        "Vinyl"
+      ],
+      "label": "American Recordings",
+      "genres": [
+        "Rock"
+      ],
+      "styles": [
+        "Rock & Roll",
+        "Southern Rock",
+        "Hard Rock"
+      ],
+      "cover": "https://i.discogs.com/qz-0rP30EDB3QqkDN_D2i_ZPBFy-JHpYoAU7XPgj830/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5MjMx/MzExLTE3MDI5MTU4/NTUtNDg3Ni5qcGVn.jpeg",
+      "dateAdded": "2026-12-26T09:15:16-08:00",
+      "year": 1992
     },
     {
       "id": 14297380,
