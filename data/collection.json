@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T16:14:58.022Z",
+  "updatedAt": "2026-12-29T14:56:03.025Z",
   "releases": [
     {
       "id": 31419368,
@@ -1958,6 +1958,30 @@
       "year": 1988
     },
     {
+      "id": 28117261,
+      "masterId": 54294,
+      "title": "City To City",
+      "pressingYear": 2023,
+      "artists": [
+        "Gerry Rafferty"
+      ],
+      "formats": [
+        "Vinyl",
+        "Vinyl",
+        "All Media"
+      ],
+      "label": "Parlophone",
+      "genres": [
+        "Rock"
+      ],
+      "styles": [
+        "Pop Rock"
+      ],
+      "cover": "https://i.discogs.com/0ENeop6LiiEa3sd-P3gjc0ojlJxbpY8mkyI4w9yEqn8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4MTE3/MjYxLTE3MDY3NDA4/MjMtNTMwNC5qcGVn.jpeg",
+      "dateAdded": "2026-12-28T19:29:06-08:00",
+      "year": 1978
+    },
+    {
       "id": 34305388,
       "masterId": 58006,
       "title": "Tomorrow Comes Today",
@@ -3034,6 +3058,32 @@
       "cover": "https://i.discogs.com/iR6qj1hscVSFOhd5Z26zwmuPAcj5INHX6udNOEvs31c/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyNjQz/Mjc2LTE2NzI3Njg3/MzItMzcxMS5qcGVn.jpeg",
       "dateAdded": "2025-01-02T23:57:35-08:00",
       "year": 1993
+    },
+    {
+      "id": 35976226,
+      "masterId": 2272510,
+      "title": "Untourable Album ",
+      "pressingYear": 2025,
+      "artists": [
+        "Men I Trust"
+      ],
+      "formats": [
+        "Vinyl"
+      ],
+      "label": "Not On Label (Men I Trust Self-released)",
+      "genres": [
+        "Electronic",
+        "Rock",
+        "Pop"
+      ],
+      "styles": [
+        "Indie Pop",
+        "Dream Pop",
+        "Chillwave"
+      ],
+      "cover": "https://i.discogs.com/DRTGN4aVwxFuSYBr8fAea9GUziLQHCUY7YaKMvFRXkg/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1OTc2/MjI2LTE3NjYyNTMx/NDktMjI5Mi5qcGVn.jpeg",
+      "dateAdded": "2026-12-28T19:41:36-08:00",
+      "year": 2021
     },
     {
       "id": 26218865,
